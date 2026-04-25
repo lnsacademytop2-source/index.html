@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Камалов Ринат | 15 лет | Разработчик из Альметьевска</title>
+    <meta property="og:title" content="Камалов Ринат — 15-летний разработчик">
+    <meta property="og:description" content="Python и веб-разработчик из Альметьевска. 7 лет опыта. Создаю приложения, которыми пользуются тысячи людей.">
+    <meta property="og:type" content="website">
+    <meta name="description" content="Камалов Ринат — 15-летний Python и веб-разработчик из Альметьевска, Россия. 7 лет опыта, 50+ проектов. Открыт для фриланса и коллабораций.">
+
+    <style>
+        :root {
+            --bg: #04060a;
+            --surface: #0c1018;
+            --surface2: #111827;
+            --border: #1e2a3a;
+            --border-hover: #2d3f58;
+            --text: #edf2f9;
+            --text-secondary: #8899b4;
+            --accent: #4da8da;
+            --accent-bright: #5cb8e6;
+            --accent-glow: rgba(77, 168, 218, 0.25);
+            --accent2: #7c8cf8;
+            --gold: #c9a94e;
+            --gold-glow: rgba(201, 169, 78, 0.2);
+            --gradient-blue: linear-gradient(135deg, #4da8da, #7c8cf8);
+            --gradient-gold: linear-gradient(135deg, #c9a94e, #e8c868);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .bg-aurora {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+        .bg-aurora::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -20%;
+            width: 70vw;
+            height: 70vw;
+            background: radial-gradient(circle at center, rgba(77, 168, 218, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: auroraFloat 20s ease-in-out infinite;
+        }
+        .bg-aurora::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            right: -15%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle at center, rgba(201, 169, 78, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: auroraFloat 25s ease-in-out infinite reverse;
+        }
+        @keyframes auroraFloat {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(5vw, 3vh) scale(1.1);
+            }
+            50% {
+                transform: translate(-3vw, -2vh) scale(0.95);
+            }
+            75% {
+                transform: translate(2vw, -4vh) scale(1.05);
+            }
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ НАВИГАЦИЯ ============ */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(4, 6, 10, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+        .navbar.scrolled {
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.6);
+            border-bottom-color: var(--border-hover);
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.35rem;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            transition: all var(--transition);
+        }
+        .logo:hover {
+            color: var(--accent-bright);
+        }
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--gradient-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all var(--transition);
+            position: relative;
+            padding: 4px 0;
+            letter-spacing: 0.2px;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--gradient-blue);
+            transition: width var(--transition);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .nav-location .flag {
+            font-size: 1.1rem;
+        }
+
+        /* ============ ГЕРОЙ ============ */
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            padding: 30px 0 60px;
+            position: relative;
+        }
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            animation: fadeInUp 0.7s ease both;
+        }
+        .hero-badge .pulse-dot {
+            width: 9px;
+            height: 9px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+        }
+        .hero-location-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(201, 169, 78, 0.08);
+            border: 1px solid rgba(201, 169, 78, 0.25);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: 24px;
+            margin-left: 12px;
+            animation: fadeInUp 0.7s ease 0.05s both;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 6px;
+            animation: fadeInUp 0.7s ease 0.1s both;
+        }
+        .hero h1 .name-highlight {
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            animation: fadeInUp 0.7s ease 0.15s both;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.7s ease 0.2s both;
+        }
+        .hero-stat {
+            text-align: center;
+            background: var(--surface);
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            min-width: 90px;
+        }
+        .hero-stat .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        .hero-stat .label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 430px;
+            animation: fadeInUp 0.7s ease 0.25s both;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+            animation: fadeInUp 0.7s ease 0.3s both;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 0.8s ease 0.3s both;
+        }
+        .code-window {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            width: 100%;
+            max-width: 430px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 70px var(--accent-glow);
+            transition: all var(--transition);
+        }
+        .code-window:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 100px rgba(77, 168, 218, 0.4);
+            transform: translateY(-3px);
+        }
+        .code-header {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 12px 16px;
+            background: #151d2b;
+            border-bottom: 1px solid var(--border);
+        }
+        .code-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+        .code-dot.red {
+            background: #ff5f56;
+        }
+        .code-dot.yellow {
+            background: #ffbd2e;
+        }
+        .code-dot.green {
+            background: #27c93f;
+        }
+        .code-filename {
+            margin-left: 10px;
+            font-size: 0.73rem;
+            color: #6b7d95;
+            font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+        }
+        .code-body {
+            padding: 20px;
+            font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+            font-size: 0.77rem;
+            line-height: 1.9;
+            color: #cbd5e1;
+            background: #080c14;
+        }
+        .code-body .kw {
+            color: #c084fc;
+        }
+        .code-body .str {
+            color: #34d399;
+        }
+        .code-body .func {
+            color: #4da8da;
+        }
+        .code-body .cm {
+            color: #546e8a;
+            font-style: italic;
+        }
+        .code-body .var {
+            color: #fbbf24;
+        }
+        .code-body .num {
+            color: #fb923c;
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+            color: #4da8da;
+            font-weight: 700;
+        }
+
+        /* ============ КНОПКИ ============ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.93rem;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: #fff;
+            box-shadow: 0 6px 24px var(--accent-glow);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 34px rgba(77, 168, 218, 0.45);
+        }
+        .btn-outline {
+            border: 2px solid var(--border);
+            color: var(--text);
+            background: transparent;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 25px var(--accent-glow);
+            background: rgba(77, 168, 218, 0.05);
+        }
+        .btn-gold {
+            border: 2px solid rgba(201, 169, 78, 0.4);
+            color: var(--gold);
+            background: transparent;
+        }
+        .btn-gold:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 25px var(--gold-glow);
+            background: rgba(201, 169, 78, 0.06);
+            color: #e8c868;
+        }
+
+        /* ============ СЕКЦИИ ============ */
+        section {
+            padding: 90px 0;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+        .section-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            line-height: 1.2;
+        }
+        .section-title span {
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle {
+            color: var(--text-secondary);
+            margin-top: 14px;
+            font-size: 1rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============ ТАБЫ (ВКЛАДКИ) ============ */
+        .tabs-nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        .tab-btn {
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .tab-btn:hover {
+            border-color: var(--accent);
+            color: #fff;
+            background: rgba(77, 168, 218, 0.05);
+        }
+        .tab-btn.active {
+            background: var(--gradient-blue);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 16px var(--accent-glow);
+        }
+        .tab-panel {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* ============ ИСТОРИЯ / СТОРИ ============ */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .story-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-card::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            right: -30%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(77, 168, 218, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .story-emoji {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+        .story-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .story-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .story-highlight {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .highlight-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .highlight-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .highlight-icon.blue {
+            background: rgba(77, 168, 218, 0.12);
+            color: var(--accent);
+        }
+        .highlight-icon.gold {
+            background: rgba(201, 169, 78, 0.12);
+            color: var(--gold);
+        }
+        .highlight-icon.green {
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+        }
+        .highlight-text strong {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+        .highlight-text span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .timeline-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+        .timeline-dot {
+            flex: 1;
+            min-width: 110px;
+            text-align: center;
+            padding: 16px 10px;
+            background: var(--surface2);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+        .timeline-dot:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .timeline-dot .year {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+        .timeline-dot .desc {
+            font-size: 0.73rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ============ ПРОЕКТЫ ============ */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 22px;
+        }
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-blue);
+            opacity: 0;
+            transition: opacity var(--transition);
+            border-radius: 3px 3px 0 0;
+        }
+        .project-card:hover {
+            border-color: rgba(77, 168, 218, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 35px var(--accent-glow);
+        }
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        .project-icon-wrap {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            background: rgba(77, 168, 218, 0.08);
+            border-radius: 14px;
+            margin-bottom: 18px;
+        }
+        .project-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            flex: 1;
+        }
+        .project-meta {
+            display: flex;
+            gap: 14px;
+            margin: 14px 0;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+        }
+        .tag {
+            background: rgba(77, 168, 218, 0.08);
+            color: var(--accent-bright);
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            border: 1px solid rgba(77, 168, 218, 0.18);
+        }
+
+        /* ============ НАВЫКИ ============ */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 14px;
+        }
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 22px 16px;
+            text-align: center;
+            transition: all var(--transition);
+            cursor: default;
+        }
+        .skill-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 24px var(--accent-glow);
+            transform: translateY(-3px);
+            background: var(--surface2);
+        }
+        .skill-emoji {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .skill-name {
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+        .skill-level {
+            font-size: 0.7rem;
+            color: var(--accent);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* ============ КОНТАКТЫ ============ */
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(77, 168, 218, 0.07) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .contact-card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .contact-card .city-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(201, 169, 78, 0.08);
+            border: 1px solid rgba(201, 169, 78, 0.25);
+            padding: 6px 16px;
+            border-radius: 50px;
+            color: var(--gold);
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .contact-card p {
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            position: relative;
+            font-size: 1rem;
+        }
+        .contact-links {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 24px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all var(--transition);
+        }
+        .contact-btn:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 24px var(--accent-glow);
+            transform: translateY(-2px);
+            background: var(--surface2);
+        }
+
+        /* ============ СЕРТИФИКАТЫ ============ */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .cert-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            text-align: center;
+            transition: all var(--transition);
+        }
+        .cert-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px var(--gold-glow);
+            transform: translateY(-2px);
+        }
+        .cert-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .cert-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        .cert-card .cert-from {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        .cert-card .cert-date {
+            font-size: 0.7rem;
+            color: var(--accent);
+            margin-top: 4px;
+        }
+
+        /* ============ ФУТЕР ============ */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+        footer .tat-word {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ============ АНИМАЦИИ ============ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.4);
+                opacity: 0.6;
+            }
+        }
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* ============ АДАПТИВ ============ */
+        @media (max-width: 860px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 36px;
+                text-align: center;
+            }
+            .hero p {
+                margin: 0 auto;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .hero-cta {
+                justify-content: center;
+            }
+            .hero-visual {
+                order: -1;
+            }
+            .code-window {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .nav-location {
+                display: none;
+            }
+        }
+        @media (max-width: 520px) {
+            .navbar .container {
+                flex-direction: column;
+                height: auto;
+                padding: 12px 20px;
+                gap: 8px;
+            }
+            .nav-links {
+                gap: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links a {
+                font-size: 0.78rem;
+            }
+            .hero-stats {
+                gap: 10px;
+            }
+            .hero-stat {
+                padding: 8px 12px;
+                min-width: 70px;
+            }
+            .hero-stat .number {
+                font-size: 1.3rem;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .contact-card {
+                padding: 32px 20px;
+            }
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-location-tag {
+                margin-left: 4px;
+            }
+            .certs-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-aurora"></div>
+
+    <!-- ==================== НАВИГАЦИЯ ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-icon">R</span> rinat.dev
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about" class="active">Обо мне</a></li>
+                <li><a href="#projects">Проекты</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#achievements">Достижения</a></li>
+                <li><a href="#contact">Связаться</a></li>
+            </ul>
+            <div class="nav-location">
+                <span class="flag">🇷🇺</span> Альметьевск, Татарстан
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== ГЕРОЙ ==================== -->
+    <header class="hero" id="about">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div>
+                        <span class="hero-badge">
+                            <span class="pulse-dot"></span> Открыт для проектов
+                        </span>
+                        <span class="hero-location-tag">
+                            📍 Альметьевск, Россия
+                        </span>
+                    </div>
+                    <h1>
+                        Камалов<br><span class="name-highlight">Ринат</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        🧑‍💻 Python & Web Developer • 15 лет • Татарстан
+                    </p>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="number">7+</div>
+                            <div class="label">Лет опыта</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="number">50+</div>
+                            <div class="label">Проектов</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="number">8</div>
+                            <div class="label">С чего начал</div>
+                        </div>
+                    </div>
+                    <p>
+                        Начал программировать в 8 лет — и с тех пор не могу остановиться.
+                        Создаю веб-приложения и ботов на Python, которые реально работают.
+                        Моя цель — показать, что возраст не имеет значения, когда ты
+                        действительно любишь код.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">🚀 Смотреть проекты</a>
+                        <a href="#contact" class="btn btn-outline">💬 Написать</a>
+                        <a href="#about" class="btn btn-gold">📖 Моя история</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="code-dot red"></span>
+                            <span class="code-dot yellow"></span>
+                            <span class="code-dot green"></span>
+                            <span class="code-filename">📁 rinat_kamalov.py</span>
+                        </div>
+                        <div class="code-body">
+                            <span class="cm"># Камалов Ринат | Альметьевск</span><br>
+                            <span class="cm"># 15 лет, Python-разработчик</span><br>
+                            <br>
+                            <span class="kw">class</span> <span class="func">Developer</span>:<br>
+                            &nbsp;&nbsp;<span class="kw">def</span> <span class="func">__init__</span>(<span class="var">self</span>):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="var">self</span>.name = <span class="str">"Ринат"</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="var">self</span>.age = <span class="num">15</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="var">self</span>.city = <span class="str">"Альметьевск"</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="var">self</span>.country = <span class="str">"Россия 🇷🇺"</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="var">self</span>.experience = <span class="str">"7 лет"</span><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="var">self</span>.status = <span class="str">"в поиске проектов 🚀"</span><br>
+                            <br>
+                            &nbsp;&nbsp;<span class="kw">def</span> <span class="func">skills</span>(<span class="var">self</span>):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> [<span class="str">"Python"</span>, <span class="str">"FastAPI"</span>, <span class="str">"React"</span>, <span class="str">"PostgreSQL"</span>]<br>
+                            <br>
+                            <span class="cm"># Открыт к сотрудничеству</span><br>
+                            rinat = <span class="func">Developer</span>()<br>
+                            rinat.skills()<span class="cursor-blink">▌</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ИСТОРИЯ (с табами) ==================== -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">🧠 Моя история</div>
+                <h2 class="section-title">Как всё <span>начиналось</span></h2>
+                <p class="section-subtitle">Путь от первой строчки кода до реальных проектов</p>
+            </div>
+            <!-- Табы -->
+            <div class="tabs-nav" id="storyTabs">
+                <button class="tab-btn active" data-tab="tab-story">📖 История</button>
+                <button class="tab-btn" data-tab="tab-bio">👤 Биография</button>
+                <button class="tab-btn" data-tab="tab-facts">💡 Интересные факты</button>
+            </div>
+            <!-- Панели табов -->
+            <div class="tab-panel active" id="tab-story">
+                <div class="story-grid">
+                    <div class="story-card">
+                        <div class="story-emoji">👦</div>
+                        <h3>8 лет — первый «Hello, world!»</h3>
+                        <p>
+                            В 8 лет я впервые открыл Python. Это был учебник на русском языке,
+                            который мне подарил старший брат. Я запустил <code>print("Сәлам, дөнья!")</code>
+                            и понял — это моё. С тех пор каждый день учусь новому.
+                        </p>
+                        <p style="margin-top: 14px;">
+                            Сейчас, спустя 7 лет, я создаю приложения, которые используют реальные люди.
+                            Прошёл путь от простого калькулятора до full-stack проектов с базами данных,
+                            авторизацией и деплоем на сервер.
+                        </p>
+                        <div class="timeline-row">
+                            <div class="timeline-dot">
+                                <div class="year">2019</div>
+                                <div class="desc">Первый код 🐍</div>
+                            </div>
+                            <div class="timeline-dot">
+                                <div class="year">2021</div>
+                                <div class="desc">Первый сайт 🌐</div>
+                            </div>
+                            <div class="timeline-dot">
+                                <div class="year">2023</div>
+                                <div class="desc">Коммерческие заказы 💼</div>
+                            </div>
+                            <div class="timeline-dot">
+                                <div class="year">2026</div>
+                                <div class="desc">Создаю будущее 🚀</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-highlight">
+                        <div class="highlight-item">
+                            <div class="highlight-icon blue">🎯</div>
+                            <div class="highlight-text">
+                                <strong>Миссия</strong>
+                                <span>Показать, что юный разработчик из Татарстана может создавать продукты мирового уровня</span>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon gold">🏠</div>
+                            <div class="highlight-text">
+                                <strong>Корни</strong>
+                                <span>Живу в Альметьевске — нефтяной столице Татарстана. Горжусь своим городом и республикой</span>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon green">🌍</div>
+                            <div class="highlight-text">
+                                <strong>Языки</strong>
+                                <span>Говорю на русском, татарском и английском. В коде предпочитаю Python и TypeScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-panel" id="tab-bio">
+                <div class="story-card" style="max-width: 700px; margin: 0 auto;">
+                    <div class="story-emoji">📋</div>
+                    <h3>Краткая биография</h3>
+                    <p>
+                        <strong>Полное фамилия имя отчество:</strong> Камалов Ринат Маратович<br>
+                        <strong>Возраст:</strong> 15 лет<br>
+                        <strong>Город:</strong> Альметьевск, Республика Татарстан, Россия<br>
+                        <strong>Начало пути:</strong> 2019 год (8 лет)<br>
+                        <strong>Первый язык:</strong> Python<br>
+                        <strong>Образование:</strong> Школа № 25, Альметьевск (9 класс)<br>
+                        <strong>Хобби помимо кода:</strong> Шахматы, футбол, чтение технических книг<br>
+                        <strong>Любимая технология:</strong> FastAPI + React<br>
+                        <strong>Мечта:</strong> Поступить в ИТМО и запустить свой стартап
+                    </p>
+                </div>
+            </div>
+            <div class="tab-panel" id="tab-facts">
+                <div class="story-card" style="max-width: 700px; margin: 0 auto;">
+                    <div class="story-emoji">💡</div>
+                    <h3>Интересные факты обо мне</h3>
+                    <p>
+                        • Написал своего первого Telegram-бота в 10 лет — он отправлял погоду для Альметьевска<br>
+                        • Знаю наизусть больше 50 клавиатурных сокращений в VS Code<br>
+                        • Могу объяснить, что такое API, своей бабушке на татарском языке<br>
+                        • Собрал собственный ПК в 12 лет<br>
+                        • Участвовал в хакатоне «Цифровой прорыв» в Казани (2024) — вошли в топ-20<br>
+                        • Люблю писать код под татарскую музыку 🎵<br>
+                        • Мечтаю создать IT-компанию в Альметьевске
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ПРОЕКТЫ (с табами) ==================== -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">💻 Портфолио</div>
+                <h2 class="section-title">Мои <span>проекты</span></h2>
+                <p class="section-subtitle">Реальные приложения, которыми пользуются люди</p>
+            </div>
+            <!-- Табы проектов -->
+            <div class="tabs-nav" id="projectTabs">
+                <button class="tab-btn active" data-tab="tab-all">🔥 Все</button>
+                <button class="tab-btn" data-tab="tab-web">🌐 Веб-приложения</button>
+                <button class="tab-btn" data-tab="tab-bots">🤖 Telegram боты</button>
+                <button class="tab-btn" data-tab="tab-python">🐍 Python проекты</button>
+            </div>
+            <!-- Все проекты -->
+            <div class="tab-panel active" id="tab-all">
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-icon-wrap">🛒</div>
+                        <h3>Telegram Shop Bot</h3>
+                        <p>Полноценный интернет-магазин внутри Telegram. Каталог, корзина, оплата через ЮKassa, админ-панель.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.8</span><span>👥 2000+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Python</span><span class="tag">Aiogram</span><span class="tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">📊</div>
+                        <h3>Analytics Dashboard</h3>
+                        <p>Дашборд для отслеживания метрик. Интерактивные графики, real-time обновления, экспорт в PDF.</p>
+                        <div class="project-meta">
+                            <span>⭐ 5.0</span><span>👥 500+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">WebSocket</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">🤖</div>
+                        <h3>AI-ассистент для учёбы</h3>
+                        <p>Помогает школьникам готовиться к экзаменам: генерирует тесты, объясняет сложные темы.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.9</span><span>👥 1000+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Python</span><span class="tag">OpenAI API</span><span class="tag">Next.js</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">🎮</div>
+                        <h3>Telegram RPG Game</h3>
+                        <p>Многопользовательская текстовая RPG в Telegram. Инвентарь, битвы, квесты, экономика.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.7</span><span>👥 800+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Python</span><span class="tag">Aiogram</span><span class="tag">SQLite</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">📝</div>
+                        <h3>Портфолио-сайт</h3>
+                        <p>Этот сайт — полностью handmade. Чистый HTML, CSS и JavaScript. Никаких фреймворков.</p>
+                        <div class="project-meta">
+                            <span>⭐ —</span><span>🎨 Pure code</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">🌦️</div>
+                        <h3>Погодный сервис</h3>
+                        <p>Микросервис прогноза погоды с API. Кэширование, поддержка городов России, уведомления.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.6</span><span>👥 300+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">Docker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Веб-приложения -->
+            <div class="tab-panel" id="tab-web">
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-icon-wrap">📊</div>
+                        <h3>Analytics Dashboard</h3>
+                        <p>Дашборд для отслеживания метрик. Интерактивные графики, real-time обновления, экспорт в PDF.</p>
+                        <div class="project-meta">
+                            <span>⭐ 5.0</span><span>👥 500+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">WebSocket</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">📝</div>
+                        <h3>Портфолио-сайт</h3>
+                        <p>Этот сайт — полностью handmade. Чистый HTML, CSS и JavaScript. Никаких фреймворков.</p>
+                        <div class="project-meta">
+                            <span>⭐ —</span><span>🎨 Pure code</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">🏪</div>
+                        <h3>Мини-маркетплейс</h3>
+                        <p>Веб-приложение для локальных продавцов Альметьевска. Каталог товаров, чат с продавцом.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.5</span><span>👥 150+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Vue.js</span><span class="tag">FastAPI</span><span class="tag">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Telegram боты -->
+            <div class="tab-panel" id="tab-bots">
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-icon-wrap">🛒</div>
+                        <h3>Telegram Shop Bot</h3>
+                        <p>Полноценный интернет-магазин внутри Telegram. Каталог, корзина, оплата через ЮKassa.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.8</span><span>👥 2000+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Python</span><span class="tag">Aiogram</span><span class="tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">🎮</div>
+                        <h3>Telegram RPG Game</h3>
+                        <p>Многопользовательская текстовая RPG в Telegram. Инвентарь, битвы, квесты, экономика.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.7</span><span>👥 800+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Python</span><span class="tag">Aiogram</span><span class="tag">SQLite</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">📅</div>
+                        <h3>Бот-расписание школы</h3>
+                        <p>Бот для школы №25 Альметьевска. Расписание уроков, домашка, уведомления о мероприятиях.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.9</span><span>👥 600+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Python</span><span class="tag">Aiogram</span><span class="tag">Google Sheets API</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Python проекты -->
+            <div class="tab-panel" id="tab-python">
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-icon-wrap">🤖</div>
+                        <h3>AI-ассистент для учёбы</h3>
+                        <p>Помогает школьникам готовиться к экзаменам: генерирует тесты, объясняет сложные темы.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.9</span><span>👥 1000+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Python</span><span class="tag">OpenAI API</span><span class="tag">Next.js</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">🌦️</div>
+                        <h3>Погодный сервис</h3>
+                        <p>Микросервис прогноза погоды с API. Кэширование, поддержка городов России, уведомления.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.6</span><span>👥 300+</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">Docker</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-icon-wrap">🔍</div>
+                        <h3>Парсер вакансий</h3>
+                        <p>Скрипт для сбора и анализа IT-вакансий с hh.ru. Фильтрация, статистика, уведомления в TG.</p>
+                        <div class="project-meta">
+                            <span>⭐ 4.4</span><span>🔄 Ежедневно</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Python</span><span class="tag">BeautifulSoup</span><span class="tag">Aiogram</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== НАВЫКИ ==================== -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">🛠️ Технологии</div>
+                <h2 class="section-title">Мой <span>стек</span></h2>
+                <p class="section-subtitle">Инструменты, которые я использую каждый день</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-emoji">🐍</div>
+                    <div class="skill-name">Python</div>
+                    <div class="skill-level">Продвинутый</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-emoji">⚛️</div>
+                    <div class="skill-name">React</div>
+                    <div class="skill-level">Уверенный</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-emoji">🟢</div>
+                    <div class="skill-name">Node.js</div>
+                    <div class="skill-level">Уверенный</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-emoji">🗄️</div>
+                    <div class="skill-name">PostgreSQL</div>
+                    <div class="skill-level">Уверенный</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-emoji">🐳</div>
+                    <div class="skill-name">Docker</div>
+                    <div class="skill-level">Средний</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-emoji">🔷</div>
+                    <div class="skill-name">TypeScript</div>
+                    <div class="skill-level">Средний</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-emoji">⚡</div>
+                    <div class="skill-name">FastAPI</div>
+                    <div class="skill-level">Продвинутый</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-emoji">🎨</div>
+                    <div class="skill-name">HTML/CSS</div>
+                    <div class="skill-level">Продвинутый</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-emoji">🤖</div>
+                    <div class="skill-name">Aiogram</div>
+                    <div class="skill-level">Продвинутый</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-emoji">🔄</div>
+                    <div class="skill-name">Git</div>
+                    <div class="skill-level">Уверенный</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ДОСТИЖЕНИЯ (сертификаты + табы) ==================== -->
+    <section id="achievements">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">🏆 Достижения</div>
+                <h2 class="section-title">Мои <span>успехи</span></h2>
+                <p class="section-subtitle">Сертификаты, хакатоны и признание</p>
+            </div>
+            <div class="tabs-nav" id="achievementTabs">
+                <button class="tab-btn active" data-tab="tab-certs">📜 Сертификаты</button>
+                <button class="tab-btn" data-tab="tab-events">🎪 Мероприятия</button>
+            </div>
+            <div class="tab-panel active" id="tab-certs">
+                <div class="certs-grid">
+                    <div class="cert-card">
+                        <div class="cert-emoji">📜</div>
+                        <h4>Python Advanced</h4>
+                        <div class="cert-from">Stepik</div>
+                        <div class="cert-date">2024</div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-emoji">🌐</div>
+                        <h4>Web-разработка</h4>
+                        <div class="cert-from">Hexlet</div>
+                        <div class="cert-date">2024</div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-emoji">🗄️</div>
+                        <h4>SQL & Базы данных</h4>
+                        <div class="cert-from">SQL Academy</div>
+                        <div class="cert-date">2023</div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-emoji">🐳</div>
+                        <h4>Docker Basics</h4>
+                        <div class="cert-from">Docker Inc.</div>
+                        <div class="cert-date">2025</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-panel" id="tab-events">
+                <div class="story-card" style="max-width: 700px; margin: 0 auto;">
+                    <div class="story-emoji">🎪</div>
+                    <h3>Мероприятия и хакатоны</h3>
+                    <p>
+                        • <strong>«Цифровой прорыв» — Казань, 2024</strong> — топ-20 из 200+ команд<br>
+                        • <strong>Школьный хакатон Альметьевска, 2023</strong> — 1 место<br>
+                        • <strong>Яндекс Лицей (онлайн), 2024</strong> — успешно завершил курс<br>
+                        • <strong>Открытый урок по Python в школе №25, 2025</strong> — провёл для 7-8 классов<br>
+                        • <strong>IT-фестиваль «Татарстан — территория IT», 2025</strong> — участник
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КОНТАКТЫ ==================== -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-card">
+                <h2>🚀 Давайте работать вместе</h2>
+                <div class="city-badge">📍 Альметьевск, Татарстан, Россия</div>
+                <p>
+                    Ищете Python-разработчика, который горит своим делом?<br>
+                    Я открыт для фриланса, стажировок и интересных проектов.<br>
+                    <span style="font-size: 0.9rem; color: var(--gold);">Пишите на русском, татарском или английском!</span>
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:rinat@example.com" class="contact-btn">📧 rinat@example.com</a>
+                    <a href="https://t.me/rinatdev" target="_blank" rel="noopener" class="contact-btn">💬 Telegram: @rinatdev</a>
+                    <a href="https://github.com/rinatdev" target="_blank" rel="noopener" class="contact-btn">🐙 GitHub: rinatdev</a>
+                    <a href="#" class="contact-btn">💼 Резюме (PDF)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer>
+        <div class="container">
+            <p>© 2026 <strong>Камалов Ринат</strong> • Альметьевск, Татарстан • <span class="tat-word">Рәхмәт!</span> (Спасибо!)</p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Подсветка активной ссылки при скролле
+        const sections = document.querySelectorAll('section[id]');
+        const navLinksAll = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinksAll.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Затемнение навбара при скролле
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ============ УНИВЕРСАЛЬНАЯ ФУНКЦИЯ ДЛЯ ТАБОВ ============
+        function setupTabs(tabContainerId) {
+            const container = document.getElementById(tabContainerId);
+            if (!container) return;
+            const tabButtons = container.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-tab');
+                    // Убираем active у всех кнопок в этом контейнере
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    // Убираем active у всех панелей
+                    tabPanels.forEach(panel => panel.classList.remove('active'));
+                    // Активируем нужные
+                    btn.classList.add('active');
+                    const targetPanel = document.getElementById(targetId);
+                    if (targetPanel) {
+                        targetPanel.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Инициализация всех табов
+        setupTabs('storyTabs');
+        setupTabs('projectTabs');
+        setupTabs('achievementTabs');
+
+        // Плавное открытие всех ссылок с якорями
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
